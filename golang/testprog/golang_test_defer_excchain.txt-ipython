@@ -6,9 +6,9 @@ PYGOLANG/golang/__init__.py in _goframe(f, *argv, **kw)
 ...
 
 PYGOLANG/golang/testprog/golang_test_defer_excchain.py in main()
-     41     defer(d1)
----> 42     raise RuntimeError("err")
-     43 
+     45     defer(d1)
+---> 46     raise RuntimeError("err")
+     47 
 
 RuntimeError: err
 
@@ -19,9 +19,9 @@ PYGOLANG/golang/__init__.py in __exit__(__goframe__, exc_type, exc_val, exc_tb)
 ...
 
 PYGOLANG/golang/testprog/golang_test_defer_excchain.py in d1()
-     30 def d1():
----> 31     raise RuntimeError("d1: aaa")
-     32 def d2():
+     34 def d1():
+---> 35     raise RuntimeError("d1: aaa")
+     36 def d2():
 
 RuntimeError: d1: aaa
 
@@ -32,9 +32,9 @@ PYGOLANG/golang/__init__.py in __exit__(__goframe__, exc_type, exc_val, exc_tb)
 ...
 
 PYGOLANG/golang/testprog/golang_test_defer_excchain.py in d2()
-     32 def d2():
----> 33     1/0
-     34 def d3():
+     36 def d2():
+---> 37     1/0
+     38 def d3():
 
 ZeroDivisionError: ...
 
@@ -44,9 +44,9 @@ RuntimeError                              Traceback (most recent call last)
 ...
 
 PYGOLANG/golang/testprog/golang_test_defer_excchain.py in ...
-     43 
-     44 if __name__ == "__main__":
----> 45     main()
+     47 
+     48 if __name__ == "__main__":
+---> 49     main()
 
 ...
 
@@ -65,10 +65,10 @@ PYGOLANG/golang/__init__.py in __exit__(__goframe__, exc_type, exc_val, exc_tb)
 ...
 
 PYGOLANG/golang/testprog/golang_test_defer_excchain.py in d3()
-     33     1/0
-     34 def d3():
----> 35     raise RuntimeError("d3: bbb")
-     36 
-     37 @func
+     37     1/0
+     38 def d3():
+---> 39     raise RuntimeError("d3: bbb")
+     40 
+     41 @func
 
 RuntimeError: d3: bbb
